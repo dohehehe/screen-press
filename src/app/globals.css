@@ -1,25 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap');
+@import '//cdn.jsdelivr.net/npm/font-kopub@1.0/kopubbatang.min.css';
+
+@font-face {
+  font-family: 'SchoolSafetyFoundation';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimBareonbatangR.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SchoolSafetyFoundationBold';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimBareonbatangB.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* Font Family Variables */
+  --font-gothic-a1: 'Gothic A1', sans-serif;
+  --font-shippori-mincho: 'Shippori Mincho', serif;
+  --font-eb-garamond: 'EB Garamond', serif;
+  --font-kopub-batang: 'KoPub Batang', serif;
+  --font-batang: 'SchoolSafetyFoundation', serif;
+  --font-batang-bold: 'SchoolSafetyFoundationBold', serif;
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  /* Breakpoints */
+  --breakpoint-mobile: 768px;
+  --breakpoint-desktop: 1024px;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-batang), serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -35,8 +55,9 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}
+
+@media (max-width: 767px) {}
+
+@media (min-width: 768px) {}
+
+@media (min-width: 1024px) {}
