@@ -1,4 +1,4 @@
-export default function PublishingDetailPage() {
+export default function PublishingItemPage() {
   return (<></>
   );
 }

@@ -21,7 +21,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #000000;
 
   /* Font Family Variables */
   --font-gothic-a1: 'Gothic A1', sans-serif;
@@ -55,6 +55,11 @@ a {
   text-decoration: none;
 }
 
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
 
 @media (max-width: 767px) {}
 
