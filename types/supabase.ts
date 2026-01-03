@@ -159,43 +159,46 @@ export type Database = {
         Row: {
           contact: string | null
           created_at: string
+          en_introduction: string | null
           id: string
-          introduction: string | null
+          ko_introduction: string | null
         }
         Insert: {
           contact?: string | null
           created_at?: string
+          en_introduction?: string | null
           id?: string
-          introduction?: string | null
+          ko_introduction?: string | null
         }
         Update: {
           contact?: string | null
           created_at?: string
+          en_introduction?: string | null
           id?: string
-          introduction?: string | null
+          ko_introduction?: string | null
         }
         Relationships: []
       }
       info_subscription: {
         Row: {
           created_at: string
+          en_title: string | null
           id: string
-          title_en: string | null
-          title_ko: string | null
+          ko_title: string | null
           url: string | null
         }
         Insert: {
           created_at?: string
+          en_title?: string | null
           id?: string
-          title_en?: string | null
-          title_ko?: string | null
+          ko_title?: string | null
           url?: string | null
         }
         Update: {
           created_at?: string
+          en_title?: string | null
           id?: string
-          title_en?: string | null
-          title_ko?: string | null
+          ko_title?: string | null
           url?: string | null
         }
         Relationships: []
@@ -206,24 +209,18 @@ export type Database = {
           id: string
           important: boolean | null
           public: boolean | null
-          text: Json | null
-          title: string | null
         }
         Insert: {
           created_at?: string
           id?: string
           important?: boolean | null
           public?: boolean | null
-          text?: Json | null
-          title?: string | null
         }
         Update: {
           created_at?: string
           id?: string
           important?: boolean | null
           public?: boolean | null
-          text?: Json | null
-          title?: string | null
         }
         Relationships: []
       }
@@ -275,6 +272,7 @@ export type Database = {
           poster: string | null
           public: boolean | null
           start_at: string | null
+          year: string | null
         }
         Insert: {
           color?: string | null
@@ -288,6 +286,7 @@ export type Database = {
           poster?: string | null
           public?: boolean | null
           start_at?: string | null
+          year?: string | null
         }
         Update: {
           color?: string | null
@@ -301,6 +300,7 @@ export type Database = {
           poster?: string | null
           public?: boolean | null
           start_at?: string | null
+          year?: string | null
         }
         Relationships: []
       }

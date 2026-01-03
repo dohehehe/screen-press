@@ -2,6 +2,9 @@
 const nextConfig = {
   /* config options here */
   reactCompiler: true,
+  compiler: {
+    emotion: true,
+  },
 };
 
 export default nextConfig;

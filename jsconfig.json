@@ -1,8 +1,12 @@
 {
   "compilerOptions": {
     "paths": {
-      "@/*": ["./src/*"],
-      "~types/*": ["./types/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "~types/*": [
+        "./types/*"
+      ]
     }
   }
 }
