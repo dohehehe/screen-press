@@ -10,10 +10,13 @@ export const NavigationWrapper = styled.div`
   height: 100dvh;
   word-break: keep-all;
 
-  ${media.tablet} {
+  ${media.mobile} {
     background: linear-gradient(to right, white 60%, transparent);
     width: 100dvw;
     z-index: 10;
+    pointer-events: ${props => props.$isOpen ? 'auto' : 'none'};
+    transition: opacity 0.4s ease-in-out;
+    opacity: ${props => props.$isOpen ? 1 : 0};
   }
 `;
 
@@ -25,11 +28,12 @@ export const NavigationContainer = styled.nav`
   max-width: 210px;
   position: relative;
 
-  ${media.tablet} {
+  ${media.mobile} {
     margin-top: 10px;
     margin-left: 10px;
     max-width: unset;
     margin-right: 30px;
+    width: 100%;
   }
 `;
 
@@ -40,10 +44,25 @@ export const NavigationIcon = styled.div`
   object-fit: contain;
   margin-bottom: 27px;
 
-  ${media.tablet} {
+  ${media.mobile} {
+    display: none;
+  }
+`;
+
+export const MobileLogo = styled.button`
+  display: none;
+
+  ${media.mobile} {
+    display: flex;
+    position: fixed;
+    top: 10px;
+    left: 16px;
+    z-index: 20;
+    width: 94px;
+    height: 64px;
     transform: scale(0.8);
-    margin-left: -3px;
-    margin-bottom: 15px;
+    transform-origin: top left;
+    cursor: pointer;
   }
 `;
 
@@ -54,8 +73,9 @@ export const NavigationList = styled.div`
   overflow-y: hidden;
   font-family: var(--font-batang);
 
-  ${media.tablet} {
+  ${media.mobile} {
       margin-left: 10px;
+      margin-top: 84px;
   }
 `;
 
@@ -75,7 +95,7 @@ export const NavigationItem = styled.div`
     position: relative;
     margin-bottom: 40px;
 
-    ${media.tablet} {
+    ${media.mobile} {
       margin-bottom: 50px;
       padding-bottom: 30px;
     }
@@ -96,8 +116,8 @@ export const NavigationItem = styled.div`
       z-index: 2;
       pointer-events: none;
 
-      ${media.tablet} {
-        top: 142px;
+      ${media.mobile} {
+        top: 120px;
       }
     }
 
@@ -149,7 +169,7 @@ export const LanguageSwitcher = styled.button`
   color: black;
   z-index: 4;
 
-  ${media.tablet} {
+  ${media.mobile} {
     bottom: 22px;
     left: unset;
     right: 0px;
@@ -160,7 +180,7 @@ export const LanguageSwitcher = styled.button`
 export const MobileNavigationButton = styled.button`
   display: none;
 
-  ${media.tablet} {
+  ${media.mobile} {
     display: block;
     position: fixed;
     bottom: 20px;

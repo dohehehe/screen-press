@@ -10,7 +10,7 @@ import { usePathname } from 'next/navigation';
  */
 export function useLanguage() {
   const pathname = usePathname();
-  
+
   // URL 경로에서 언어 감지
   const isEnglish = pathname?.startsWith('/en');
   return isEnglish ? 'en' : 'ko';

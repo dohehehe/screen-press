@@ -11,7 +11,7 @@
 // globals.css의 --breakpoint-mobile: 768px와 동기화
 const MOBILE = '768px';
 // globals.css의 --breakpoint-desktop: 1024px와 동기화
-const DESKTOP = '860px';
+const DESKTOP = '1024px';
 
 export const media = {
   mobile: `@media (max-width: ${MOBILE})`,
