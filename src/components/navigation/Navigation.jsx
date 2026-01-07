@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { usePublishing } from '@/hooks/usePublishing';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useRouter, usePathname } from 'next/navigation';
+import { isCurrentlyActive } from '@/util/dateUtils';
 
 function Navigation() {
   const { publishingsByYear, loading, fetchAll } = usePublishing();
@@ -88,8 +89,9 @@ function Navigation() {
                         const title = language === 'ko'
                           ? (item.ko_title || item.en_title || '제목 없음')
                           : (item.en_title || item.ko_title || 'No title');
+                        const isActive = isCurrentlyActive(item.start_at, item.end_at);
                         return (
-                          <S.NavigationYearItem key={item.id} $language={language}>
+                          <S.NavigationYearItem key={item.id} $language={language} $isActive={isActive}>
                             <Link href={`${langPrefix}/publishing/${item.id}`}>
                               {title}
                             </Link>

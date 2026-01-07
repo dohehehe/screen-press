@@ -147,12 +147,43 @@ export const NavigationYear = styled.ul`
 
 export const NavigationYearItem = styled.li`
   display: flex;
-  flex-direction: column;
   font-size: 1.34rem;
   font-family: var(--font-batang);
   line-height: ${props => props.$language === 'ko' ? '1.43' : '1.25'};
   text-stroke: 0px black;
   -webkit-text-stroke: 0px black;
+  gap: 7px;
+
+  ${props => props.$isActive && `
+    &::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, red 10%, transparent);
+    margin-left: -18px;
+    filter: blur(1.5px);
+    flex-shrink: 0;
+    margin-top: 3px;
+    animation: pulse 1.3s infinite alternate ease-in-out;
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.95);
+        opacity: 0.7;
+        }
+      }
+
+      ${media.mobile} {
+        width: 9px;
+        height: 9px;
+        margin-top: 3.3px;
+      }
+    }
+  `}
 
   &:hover {
     font-family: var(--font-batang-bold);
