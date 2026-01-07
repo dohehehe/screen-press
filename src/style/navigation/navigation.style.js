@@ -143,6 +143,9 @@ export const NavigationYear = styled.ul`
   margin-left: 22px;
   text-stroke: 0.05px black;
   -webkit-text-stroke: 0.05px black;
+  opacity: ${props => props.$isVisible ? 1 : 0};
+  pointer-events: ${props => props.$isVisible ? 'auto' : 'none'};
+  transition: opacity 0.3s ease-in-out;
 `;
 
 export const NavigationYearItem = styled.li`

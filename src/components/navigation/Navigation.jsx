@@ -20,6 +20,9 @@ function Navigation() {
   // 언어별 경로 prefix
   const langPrefix = language === 'en' ? '/en' : '';
 
+  // 정확히 /publishing 또는 /en/publishing 경로인지 확인
+  const isPublishingPage = pathname === '/publishing' || pathname === '/en/publishing';
+
   const handleMobileLogoClick = () => {
     if (isNavOpen) {
       // 네비게이션이 열려있으면 홈으로 이동
@@ -83,7 +86,7 @@ function Navigation() {
               {!loading && publishingsByYear && sortedYears.length > 0 && (
                 <>
                   {sortedYears.map((year) => (
-                    <S.NavigationYear key={year} $language={language}>
+                    <S.NavigationYear key={year} $language={language} $isVisible={isPublishingPage}>
                       {language === 'ko' ? year : year}
                       {publishingsByYear[year].map((item) => {
                         const title = language === 'ko'
