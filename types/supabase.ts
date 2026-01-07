@@ -134,26 +134,52 @@ export type Database = {
       home: {
         Row: {
           created_at: string
-          en_content: string | null
           id: string
-          ko_content: string | null
           public: boolean | null
         }
         Insert: {
           created_at?: string
-          en_content?: string | null
           id?: string
-          ko_content?: string | null
           public?: boolean | null
         }
         Update: {
           created_at?: string
-          en_content?: string | null
           id?: string
-          ko_content?: string | null
           public?: boolean | null
         }
         Relationships: []
+      }
+      home_translation: {
+        Row: {
+          content: Json | null
+          created_at: string
+          home_id: string | null
+          id: string
+          locale: string | null
+        }
+        Insert: {
+          content?: Json | null
+          created_at?: string
+          home_id?: string | null
+          id?: string
+          locale?: string | null
+        }
+        Update: {
+          content?: Json | null
+          created_at?: string
+          home_id?: string | null
+          id?: string
+          locale?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "home_translation_home_id_fkey"
+            columns: ["home_id"]
+            isOneToOne: false
+            referencedRelation: "home"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       info: {
         Row: {

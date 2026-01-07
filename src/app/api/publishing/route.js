@@ -8,11 +8,13 @@ export async function GET(request) {
     const publicOnly = searchParams.get('public') !== 'false' // 기본값은 true
     const limit = searchParams.get('limit')
     const offset = searchParams.get('offset')
+    const orderBy = searchParams.get('orderBy') || 'created_at'
+    const ascending = searchParams.get('ascending') === 'true'
 
     let query = supabaseServer
       .from('publishing')
       .select('*')
-      .order('created_at', { ascending: false })
+      .order(orderBy, { ascending })
 
     if (publicOnly) {
       query = query.eq('public', true)

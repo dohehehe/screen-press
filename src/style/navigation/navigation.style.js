@@ -67,7 +67,7 @@ export const MobileLogo = styled.button`
 `;
 
 export const NavigationList = styled.div`
-  display: flex;
+  display: ${props => props.$isHidden ? 'none' : 'flex'};
   flex-direction: column;
   gap: 13px;
   overflow-y: hidden;
@@ -91,9 +91,9 @@ export const NavigationItem = styled.div`
 
   &:nth-of-type(2) {
     overflow-y: auto;
-    padding-bottom: 60px;
+    padding-bottom: ${props => props.$isHidden ? 'none' : '60px'};
     position: relative;
-    margin-bottom: 40px;
+    margin-bottom: ${props => props.$isHidden ? 'none' : '40px'};
 
     ${media.mobile} {
       margin-bottom: 50px;
@@ -115,6 +115,7 @@ export const NavigationItem = styled.div`
       top: 190px;
       z-index: 2;
       pointer-events: none;
+      display: ${props => props.$isHidden ? 'none' : 'block'};
 
       ${media.mobile} {
         top: 120px;
@@ -129,6 +130,8 @@ export const NavigationItem = styled.div`
       position: fixed;
       bottom: 34px;
       z-index: 2;
+      display: ${props => props.$isHidden ? 'none' : 'block'};
+      pointer-events: none;
     }
   }
 `;

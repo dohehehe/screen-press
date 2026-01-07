@@ -23,6 +23,12 @@ export function usePublishing() {
       if (options?.offset) {
         params.append('offset', String(options.offset))
       }
+      if (options?.orderBy) {
+        params.append('orderBy', options.orderBy)
+      }
+      if (options?.ascending !== undefined) {
+        params.append('ascending', String(options.ascending))
+      }
 
       const url = `/api/publishing${params.toString() ? `?${params.toString()}` : ''}`
       const response = await fetch(url)

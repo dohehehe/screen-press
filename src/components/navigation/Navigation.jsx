@@ -23,6 +23,9 @@ function Navigation() {
   // 정확히 /publishing 또는 /en/publishing 경로인지 확인
   const isPublishingPage = pathname === '/publishing' || pathname === '/en/publishing';
 
+  // /admin 경로인지 확인
+  const isAdminPage = pathname.startsWith('/admin');
+
   const handleMobileLogoClick = () => {
     if (isNavOpen) {
       // 네비게이션이 열려있으면 홈으로 이동
@@ -72,7 +75,7 @@ function Navigation() {
             </Link>
           </S.NavigationIcon>
 
-          <S.NavigationList>
+          <S.NavigationList $isHidden={isAdminPage}>
             <S.NavigationItem>
               <Link href={`${langPrefix}/info`}>
                 {language === 'ko' ? '스크린 프레스' : 'Screen Press'}
@@ -94,7 +97,7 @@ function Navigation() {
                           : (item.en_title || item.ko_title || 'No title');
                         const isActive = isCurrentlyActive(item.start_at, item.end_at);
                         return (
-                          <S.NavigationYearItem key={item.id} $language={language} $isActive={isActive}>
+                          <S.NavigationYearItem key={item.id} $language={language} $isActive={isActive} >
                             <Link href={`${langPrefix}/publishing/${item.id}`}>
                               {title}
                             </Link>

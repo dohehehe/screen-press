@@ -4,7 +4,7 @@ import { supabaseServer } from '@/util/supabase-server'
 // GET /api/publishing/[id] - 단일 조회
 export async function GET(request, { params }) {
   try {
-    const { id } = params
+    const { id } = await params
 
     const { data, error } = await supabaseServer
       .from('publishing')
@@ -32,7 +32,7 @@ export async function GET(request, { params }) {
 // PUT /api/publishing/[id] - 수정
 export async function PUT(request, { params }) {
   try {
-    const { id } = params
+    const { id } = await params
     const body = await request.json()
 
     const { data, error } = await supabaseServer
@@ -62,7 +62,7 @@ export async function PUT(request, { params }) {
 // DELETE /api/publishing/[id] - 삭제
 export async function DELETE(request, { params }) {
   try {
-    const { id } = params
+    const { id } = await params
 
     const { error } = await supabaseServer
       .from('publishing')
