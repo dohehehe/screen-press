@@ -31,16 +31,17 @@
   --font-batang: 'SchoolSafetyFoundation', serif;
   --font-batang-bold: 'SchoolSafetyFoundationBold', serif;
 
-  /* Breakpoints */
+  /* Breakpoints - src/style/media.js와 동기화 필요 */
   --breakpoint-mobile: 768px;
   --breakpoint-desktop: 1024px;
+
+  font-size: 10px;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-batang), serif;
-  -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
@@ -51,7 +52,7 @@ body {
 }
 
 a {
-  color: inherit;
+  color: black;
   text-decoration: none;
 }
 
@@ -60,9 +61,3 @@ button {
   border: none;
   cursor: pointer;
 }
-
-@media (max-width: 767px) {}
-
-@media (min-width: 768px) {}
-
-@media (min-width: 1024px) {}

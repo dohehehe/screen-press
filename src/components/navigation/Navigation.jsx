@@ -6,11 +6,11 @@ import * as S from '@/style/navigation/navigation.style';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePublishing } from '@/hooks/usePublishing';
-import useLanguageStore from '@/store/useLanguageStore';
+import { useLanguage } from '@/hooks/useLanguage';
 
 function Navigation() {
   const { publishingsByYear, loading, fetchAll } = usePublishing();
-  const { language } = useLanguageStore();
+  const language = useLanguage();
 
   useEffect(() => {
     fetchAll({ publicOnly: true });
@@ -31,7 +31,7 @@ function Navigation() {
       <S.NavigationContainer>
         <S.NavigationIcon>
           <Link href="/">
-            <Image src="/favicon.ico" alt="logo" width={100} height={100} />
+            <Image src="/favicon.ico" alt="logo" width={117} height={80} preload={true} style={{ objectFit: "contain" }} />
           </Link>
         </S.NavigationIcon>
 
@@ -49,14 +49,14 @@ function Navigation() {
             {!loading && publishingsByYear && sortedYears.length > 0 && (
               <>
                 {sortedYears.map((year) => (
-                  <S.NavigationYear key={year}>
-                    {year}
+                  <S.NavigationYear key={year} $language={language}>
+                    {language === 'ko' ? year : year}
                     {publishingsByYear[year].map((item) => {
                       const title = language === 'ko'
                         ? (item.ko_title || item.en_title || '제목 없음')
                         : (item.en_title || item.ko_title || 'No title');
                       return (
-                        <S.NavigationYearItem key={item.id}>
+                        <S.NavigationYearItem key={item.id} $language={language}>
                           <Link href={`/publishing/${item.id}`}>
                             {title}
                           </Link>
@@ -72,6 +72,10 @@ function Navigation() {
 
         <LanguageSwitcher />
       </S.NavigationContainer>
+
+      <S.MobileNavigationButton>
+        <svg width="19px" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0.646447" y1="20.6464" x2="20.6464" y2="0.646446" stroke="black"></line><line x1="1.35355" y1="0.646447" x2="21.3536" y2="20.6464" stroke="black"></line></svg>
+      </S.MobileNavigationButton>
     </S.NavigationWrapper>
   );
 }

@@ -1,37 +1,170 @@
 'use client';
 import styled from '@emotion/styled';
+import { media } from '@/style/media';
 
 export const NavigationWrapper = styled.div`
   display: flex;
+  position: fixed; 
+  top: 0;
+  left: 0;
+  height: 100dvh;
+  word-break: keep-all;
+
+  ${media.tablet} {
+    background: linear-gradient(to right, white 60%, transparent);
+    width: 100dvw;
+    z-index: 10;
+  }
 `;
 
 export const NavigationContainer = styled.nav`
   display: flex;
   flex-direction: column;
+  margin-top: 55px;
+  margin-left: 63px;
+  max-width: 210px;
+  position: relative;
+
+  ${media.tablet} {
+    margin-top: 10px;
+    margin-left: 10px;
+    max-width: unset;
+    margin-right: 30px;
+  }
 `;
 
 export const NavigationIcon = styled.div`
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  width: 117px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 27px;
+
+  ${media.tablet} {
+    transform: scale(0.8);
+    margin-left: -3px;
+    margin-bottom: 15px;
+  }
 `;
 
 export const NavigationList = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 13px;
+  overflow-y: hidden;
+  font-family: var(--font-batang);
+
+  ${media.tablet} {
+      margin-left: 10px;
+  }
 `;
 
 export const NavigationItem = styled.div`
   display: flex;
   flex-direction: column;
+  font-size: 1.5rem;
+  gap: 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none; 
+  text-stroke: 0.15px black;
+  -webkit-text-stroke: 0.15px black;
+
+  &:nth-of-type(2) {
+    overflow-y: auto;
+    padding-bottom: 60px;
+    position: relative;
+    margin-bottom: 40px;
+
+    ${media.tablet} {
+      margin-bottom: 50px;
+      padding-bottom: 30px;
+    }
+
+    & > a {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+
+    &::before {
+      content: '';
+      height: 30px;
+      width: 100%;
+      background: linear-gradient(to bottom, white 70%, transparent);
+      position: fixed;
+      top: 190px;
+      z-index: 2;
+      pointer-events: none;
+
+      ${media.tablet} {
+        top: 142px;
+      }
+    }
+
+    &::after {
+      content: '';
+      height: 30px;
+      width: 100%;
+      background: linear-gradient(to top, white 70%, transparent);
+      position: fixed;
+      bottom: 34px;
+      z-index: 2;
+    }
+  }
 `;
 
 export const NavigationYear = styled.ul`
   display: flex;
   flex-direction: column;
+  gap: ${props => props.$language === 'ko' ? '8px' : '10px'};
+  font-size: 1.35rem;
+  font-family: var(--font-shippori-mincho);
+  margin-bottom: ${props => props.$language === 'ko' ? '14px' : '16px'};
+  margin-left: 22px;
+  text-stroke: 0.05px black;
+  -webkit-text-stroke: 0.05px black;
 `;
 
 export const NavigationYearItem = styled.li`
   display: flex;
   flex-direction: column;
+  font-size: 1.34rem;
+  font-family: var(--font-batang);
+  line-height: ${props => props.$language === 'ko' ? '1.43' : '1.25'};
+  text-stroke: 0px black;
+  -webkit-text-stroke: 0px black;
+
+  &:hover {
+    font-family: var(--font-batang-bold);
+  }
+`;
+
+export const LanguageSwitcher = styled.button`
+  font-size: 1.3rem;
+  font-family: var(--font-batang);
+  line-height: 1.5;
+  position: absolute;
+  bottom: 25px;
+  left: 0px;
+  color: black;
+  z-index: 4;
+
+  ${media.tablet} {
+    bottom: 22px;
+    left: unset;
+    right: 0px;
+    font-size: 1.4rem;
+  }
+`;
+
+export const MobileNavigationButton = styled.button`
+  display: none;
+
+  ${media.tablet} {
+    display: block;
+    position: fixed;
+    bottom: 20px;
+    left: 24px;
+    z-index: 11;
+  }
 `;
