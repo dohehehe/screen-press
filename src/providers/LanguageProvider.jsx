@@ -1,19 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
-import useLanguageStore from '@/store/useLanguageStore';
-import { useMetadata, defaultMetadata } from '@/hooks/useMetadata';
+import { useLanguage } from '@/hooks/useLanguage';
 
 export default function LanguageProvider({ children }) {
-  const { language } = useLanguageStore();
+  const language = useLanguage();
 
-  // 기본 메타데이터 적용
-  useMetadata(defaultMetadata);
-
+  // HTML lang 속성 업데이트
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
   return <>{children}</>;
 }
-
